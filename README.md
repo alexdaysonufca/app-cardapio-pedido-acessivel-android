@@ -1,4 +1,4 @@
-# Tempero Arretado — App de Pedidos para Restaurante (Android / Kotlin)
+# Casa do Tempero Arretado — App de Pedidos para Restaurante (Android / Kotlin)
 
 ![Android](https://img.shields.io/badge/Android-API%2029%2B-3DDC84?style=for-the-badge&logo=android&logoColor=white)
 ![Android Studio](https://img.shields.io/badge/Android%20Studio-IDE-3DDC84?style=for-the-badge&logo=androidstudio&logoColor=white)

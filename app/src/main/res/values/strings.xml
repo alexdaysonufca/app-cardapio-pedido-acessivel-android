@@ -1,9 +1,9 @@
 <resources>
-    <string name="app_name">Tempero Arretado</string>
+    <string name="app_name">Casa do Tempero Arretado</string>
     <string name="button_Login">Entrar</string>
-    <string name="text_Welcome">Bem-vindo ao</string>
-    <string name="text_Instagram_of_Restaurant">\@temperoarretado</string>
-    <string name="text_Name_of_Restaurant">Tempero \nArretado</string>
+    <string name="text_Welcome">Bem-vindo à</string>
+    <string name="text_Instagram_of_Restaurant">\@casadotemperoarretado.exemplo</string>
+    <string name="text_Name_of_Restaurant">Casa do\nTempero Arretado</string>
     <string name="description_Image_icon_Whatsapp">Logo do WhatsApp</string>
     <string name="text_Number_of_Whatsapp">(85) 9999-9999</string>
     <string name="description_Image_icon_Instagram">Logo do Instagram</string>
@@ -29,7 +29,7 @@
     <string name="session_header_format">Olá, %1$s • Mesa %2$s</string>
     <string name="error_open_external_app">Não foi possível abrir o aplicativo</string>
     <string name="whatsapp_url" translatable="false">https://wa.me/558599999999</string>
-    <string name="instagram_url" translatable="false">https://instagram.com/temperoarretado</string>
+    <string name="instagram_url" translatable="false">https://instagram.example.com/casadotemperoarretado</string>
     <plurals name="cart_items_count">
         <item quantity="one">%1$d item</item>
         <item quantity="other">%1$d itens</item>

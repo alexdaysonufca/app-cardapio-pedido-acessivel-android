@@ -21,7 +21,7 @@ android {
         buildConfigField(
             "String",
             "API_BASE_URL",
-            "\"https://api.temperoarretado.example.com/v1/\""
+            "\"https://api.casadotemperoarretado.example.com/v1/\""
         )
     }
 

@@ -1,4 +1,4 @@
-# Regras ProGuard / R8 — Tempero Arretado (OrderMealsRestaurantVersion1)
+# Regras ProGuard / R8 — Casa do Tempero Arretado (OrderMealsRestaurantVersion1)
 
 # Kotlinx Serialization DTOs
 -keepattributes *Annotation*, InnerClasses
