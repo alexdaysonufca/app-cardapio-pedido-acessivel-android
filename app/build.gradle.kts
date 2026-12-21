@@ -6,11 +6,11 @@ plugins {
 }
 
 android {
-    namespace = "com.temperoarretado.ordermealsrestaurantversion1"
+    namespace = "br.com.casadotemperoarretado.app"
     compileSdk = 34
 
     defaultConfig {
-        applicationId = "com.temperoarretado.ordermealsrestaurantversion1"
+        applicationId = "br.com.casadotemperoarretado.app"
         minSdk = 29
         targetSdk = 34
         versionCode = 2

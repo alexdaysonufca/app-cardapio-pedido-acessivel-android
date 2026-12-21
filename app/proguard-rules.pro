@@ -10,16 +10,16 @@
 -keepclasseswithmembers class kotlinx.serialization.json.** {
     kotlinx.serialization.KSerializer serializer(...);
 }
--keep,includedescriptorclasses class com.temperoarretado.ordermealsrestaurantversion1.data.remote.dto.**$$serializer { *; }
--keepclassmembers class com.temperoarretado.ordermealsrestaurantversion1.data.remote.dto.** {
+-keep,includedescriptorclasses class br.com.casadotemperoarretado.app.data.remote.dto.**$$serializer { *; }
+-keepclassmembers class br.com.casadotemperoarretado.app.data.remote.dto.** {
     *** Companion;
 }
--keepclasseswithmembers class com.temperoarretado.ordermealsrestaurantversion1.data.remote.dto.** {
+-keepclasseswithmembers class br.com.casadotemperoarretado.app.data.remote.dto.** {
     kotlinx.serialization.KSerializer serializer(...);
 }
 
 # Retrofit service interface
--keep,allowobfuscation,allowshrinking interface com.temperoarretado.ordermealsrestaurantversion1.data.remote.RestaurantApiService { *; }
+-keep,allowobfuscation,allowshrinking interface br.com.casadotemperoarretado.app.data.remote.RestaurantApiService { *; }
 
 # Modelos serializáveis
--keep class com.temperoarretado.ordermealsrestaurantversion1.model.TableSession { *; }
+-keep class br.com.casadotemperoarretado.app.model.TableSession { *; }

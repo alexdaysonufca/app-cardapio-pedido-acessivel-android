@@ -13,6 +13,6 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "OrderMealsRestaurantVersion1"
+rootProject.name = "CasaDoTemperoArretado"
 include(":app")
  
