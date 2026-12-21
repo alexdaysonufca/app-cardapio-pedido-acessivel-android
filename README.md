@@ -50,8 +50,8 @@ Aplicativo Android desenvolvido em **Kotlin** com foco em **culinária típica d
 
 1. Clone o repositório:
    ```bash
-   git clone <url-do-repositorio>
-   cd OrderMealsRestaurantVersion1
+   git clone https://github.com/alexdaysonufca/app-cardapio-pedido-acessivel-android.git
+   cd app-cardapio-pedido-acessivel-android
    ```
 2. Abra a pasta no **Android Studio** e aguarde o **Gradle Sync**.
    * Certifique-se em **File → Settings → Build Tools → Gradle → Gradle JDK** de que está selecionado **jbr-17 (JDK 17)**.
