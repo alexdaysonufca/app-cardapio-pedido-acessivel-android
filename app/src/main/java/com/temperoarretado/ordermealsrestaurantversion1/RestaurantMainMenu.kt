@@ -13,9 +13,10 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import com.temperoarretado.ordermealsrestaurantversion1.databinding.ActivityRestaurantMainMenuBinding
 import com.temperoarretado.ordermealsrestaurantversion1.model.ProductCategory
 import com.temperoarretado.ordermealsrestaurantversion1.model.TableSession
+import com.temperoarretado.ordermealsrestaurantversion1.ui.cart.CartBottomSheetDialogFragment
 import com.temperoarretado.ordermealsrestaurantversion1.ui.menu.MenuViewModel
 import com.temperoarretado.ordermealsrestaurantversion1.ui.menu.ProductAdapter
-import com.temperoarretado.ordermealsrestaurantversion1.ui.menu.ProductListItem
+import com.temperoarretado.ordermealsrestaurantversion1.util.CurrencyFormatter
 import kotlinx.coroutines.launch
 
 class RestaurantMainMenu : AppCompatActivity() {
@@ -33,6 +34,7 @@ class RestaurantMainMenu : AppCompatActivity() {
         setupSessionHeader()
         setupRecyclerView()
         setupCategoryFilters()
+        setupCartBar()
         observeUiState()
     }
 
@@ -48,7 +50,10 @@ class RestaurantMainMenu : AppCompatActivity() {
     }
 
     private fun setupRecyclerView() {
-        productAdapter = ProductAdapter()
+        productAdapter = ProductAdapter(
+            onIncreaseClick = viewModel::increaseQuantity,
+            onDecreaseClick = viewModel::decreaseQuantity
+        )
         binding.recyclerViewProducts.apply {
             layoutManager = LinearLayoutManager(this@RestaurantMainMenu)
             adapter = productAdapter
@@ -70,14 +75,37 @@ class RestaurantMainMenu : AppCompatActivity() {
         }
     }
 
+    private fun setupCartBar() {
+        val openCart: (View) -> Unit = {
+            if (supportFragmentManager.findFragmentByTag(CartBottomSheetDialogFragment.TAG) == null) {
+                CartBottomSheetDialogFragment
+                    .newInstance(tableSession)
+                    .show(supportFragmentManager, CartBottomSheetDialogFragment.TAG)
+            }
+        }
+        binding.cardCartBar.setOnClickListener(openCart)
+        binding.btnViewCart.setOnClickListener(openCart)
+    }
+
     private fun observeUiState() {
         lifecycleScope.launch {
             repeatOnLifecycle(Lifecycle.State.STARTED) {
                 viewModel.uiState.collect { state ->
                     binding.textListTitle.text = getString(categoryTitleRes(state.selectedCategory))
-                    productAdapter.submitList(
-                        state.products.map { product -> ProductListItem(product = product) }
-                    )
+                    productAdapter.submitList(state.productItems)
+
+                    binding.cardCartBar.visibility =
+                        if (state.hasItemsInCart) View.VISIBLE else View.GONE
+                    if (state.hasItemsInCart) {
+                        val countRes = if (state.totalItemCount == 1) {
+                            R.string.cart_items_singular
+                        } else {
+                            R.string.cart_items_plural
+                        }
+                        binding.tvCartCount.text = getString(countRes, state.totalItemCount)
+                        binding.tvCartTotal.text =
+                            CurrencyFormatter.formatCents(state.totalInCents)
+                    }
                 }
             }
         }
