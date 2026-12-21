@@ -15,4 +15,13 @@
     <string name="text_Name_starter1">Acarajé - R$ 14,00</string>
     <string name="text_Ingredients_starter1">Bolinho frito de massa de feijão-fradinho recheado com vatapá, camarão seco, caruru e salada.\nTempo de preparo: 30 minutos.</string>
     <string name="textEntrada">Entrada</string>
+    <string name="category_all">Todos</string>
+    <string name="category_starter">Entradas</string>
+    <string name="category_main_course">Prato Principal</string>
+    <string name="category_drinks">Bebidas</string>
+    <string name="category_desserts">Sobremesas</string>
+    <string name="prep_time_format">Preparo: %1$d min</string>
+    <string name="cd_product_image">Imagem do prato %1$s</string>
+    <string name="cd_decrease_quantity">Diminuir quantidade</string>
+    <string name="cd_increase_quantity">Aumentar quantidade</string>
 </resources>
