@@ -25,15 +25,7 @@ Aplicativo Android desenvolvido em **Kotlin** com foco em **culinária típica d
 
 ## Capturas de Tela
 
-### Fluxo Principal
-| Login e Audiodescrição | Cardápio (Todos) | Resumo do Pedido | Histórico da Mesa (Room) |
-| :---: | :---: | :---: | :---: |
-| <img src="docs/screenshots/01_login.png" width="200" alt="Tela de login da Casa do Tempero Arretado com imagem de capa, botão de audiodescrição e campos de nome e senha da mesa" /> | <img src="docs/screenshots/02_cardapio.png" width="200" alt="Tela do cardápio com filtros por categoria, fotos reais, botão de audiodescrição e controles de quantidade" /> | <img src="docs/screenshots/03_carrinho.png" width="200" alt="Modal de resumo do pedido com itens selecionados, campo de observações, total em reais e botão confirmar pedido" /> | <img src="docs/screenshots/04_meus_pedidos.png" width="200" alt="Modal de histórico de pedidos da mesa salvo localmente no banco Room exibindo código, status, itens e valor total" /> |
-
-### Categorias do Cardápio Cearense
-| Entradas | Prato Principal | Bebidas | Sobremesas |
-| :---: | :---: | :---: | :---: |
-| <img src="docs/screenshots/02a_entradas.png" width="200" alt="Categoria Entradas exibindo Casquinha de Caranguejo Cearense e Tapioca à Moda Cearense com fotos reais" /> | <img src="docs/screenshots/02b_prato_principal.png" width="200" alt="Categoria Prato Principal exibindo Baião de Dois com Carne de Sol e Peixada Cearense com fotos reais" /> | <img src="docs/screenshots/02c_bebidas.png" width="200" alt="Categoria Bebidas exibindo Suco de Cajá Natural e Água de Coco Gelada com fotos reais" /> | <img src="docs/screenshots/02d_sobremesas.png" width="200" alt="Categoria Sobremesas exibindo Cartola Nordestina e Cocada Branca Cremosa com fotos reais" /> |
+As capturas de tela do aplicativo (Login, todas as categorias do cardápio, Resumo do Pedido e Histórico da Mesa) estão disponíveis na pasta [`docs/screenshots/`](docs/screenshots/).
 
 ---
 
