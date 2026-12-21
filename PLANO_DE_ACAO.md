@@ -13,7 +13,7 @@
 | **Etapa 1** | Higienização, Correção de Bugs Críticos e Build | Concluída |
 | **Etapa 2** | Modelo de Dados, Arquitetura (MVVM) e Repositório do Cardápio | Concluída |
 | **Etapa 3** | Cardápio Funcional (`RecyclerView`, `Adapter` e Filtros) | Concluída |
-| **Etapa 4** | Fluxo de Login da Mesa e Sessão do Cliente | Pendente de autorização |
+| **Etapa 4** | Fluxo de Login da Mesa e Sessão do Cliente | Concluída |
 | **Etapa 5** | Carrinho de Compras e Fluxo de Pedido | Pendente de autorização |
 | **Etapa 6** | UI/UX, Padronização, Testes Automatizados e Configuração | Pendente de autorização |
 | **Etapa 7** | Revisão Final e Validação Completa | Pendente de autorização |

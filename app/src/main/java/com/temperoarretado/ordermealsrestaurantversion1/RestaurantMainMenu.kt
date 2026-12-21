@@ -1,6 +1,9 @@
 package com.temperoarretado.ordermealsrestaurantversion1
 
+import android.content.Context
+import android.content.Intent
 import android.os.Bundle
+import android.view.View
 import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.Lifecycle
@@ -9,6 +12,7 @@ import androidx.lifecycle.repeatOnLifecycle
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.temperoarretado.ordermealsrestaurantversion1.databinding.ActivityRestaurantMainMenuBinding
 import com.temperoarretado.ordermealsrestaurantversion1.model.ProductCategory
+import com.temperoarretado.ordermealsrestaurantversion1.model.TableSession
 import com.temperoarretado.ordermealsrestaurantversion1.ui.menu.MenuViewModel
 import com.temperoarretado.ordermealsrestaurantversion1.ui.menu.ProductAdapter
 import com.temperoarretado.ordermealsrestaurantversion1.ui.menu.ProductListItem
@@ -19,15 +23,28 @@ class RestaurantMainMenu : AppCompatActivity() {
     private lateinit var binding: ActivityRestaurantMainMenuBinding
     private val viewModel: MenuViewModel by viewModels()
     private lateinit var productAdapter: ProductAdapter
+    private var tableSession: TableSession? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         binding = ActivityRestaurantMainMenuBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
+        setupSessionHeader()
         setupRecyclerView()
         setupCategoryFilters()
         observeUiState()
+    }
+
+    private fun setupSessionHeader() {
+        val clientName = intent.getStringExtra(EXTRA_CLIENT_NAME).orEmpty()
+        val tableCode = intent.getStringExtra(EXTRA_TABLE_CODE).orEmpty()
+        if (clientName.isNotBlank() && tableCode.isNotBlank()) {
+            tableSession = TableSession(clientName = clientName, tableCode = tableCode)
+            binding.tvSessionInfo.text =
+                getString(R.string.session_header_format, clientName, tableCode)
+            binding.tvSessionInfo.visibility = View.VISIBLE
+        }
     }
 
     private fun setupRecyclerView() {
@@ -72,5 +89,17 @@ class RestaurantMainMenu : AppCompatActivity() {
         ProductCategory.DRINKS -> R.string.category_drinks
         ProductCategory.DESSERTS -> R.string.category_desserts
         null -> R.string.category_all
+    }
+
+    companion object {
+        private const val EXTRA_CLIENT_NAME = "extra_client_name"
+        private const val EXTRA_TABLE_CODE = "extra_table_code"
+
+        fun createIntent(context: Context, session: TableSession): Intent {
+            return Intent(context, RestaurantMainMenu::class.java).apply {
+                putExtra(EXTRA_CLIENT_NAME, session.clientName)
+                putExtra(EXTRA_TABLE_CODE, session.tableCode)
+            }
+        }
     }
 }

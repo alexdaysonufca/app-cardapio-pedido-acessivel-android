@@ -24,4 +24,12 @@
     <string name="cd_product_image">Imagem do prato %1$s</string>
     <string name="cd_decrease_quantity">Diminuir quantidade</string>
     <string name="cd_increase_quantity">Aumentar quantidade</string>
+    <string name="error_client_name_empty">Informe o seu nome</string>
+    <string name="error_client_name_short">O nome deve ter pelo menos 2 caracteres</string>
+    <string name="error_table_code_empty">Informe a senha da mesa</string>
+    <string name="error_table_code_short">A senha da mesa deve ter pelo menos 4 caracteres</string>
+    <string name="session_header_format">Olá, %1$s • Mesa %2$s</string>
+    <string name="error_open_external_app">Não foi possível abrir o aplicativo</string>
+    <string name="whatsapp_url">https://wa.me/558599999999</string>
+    <string name="instagram_url">https://instagram.com/temperoarretado</string>
 </resources>
