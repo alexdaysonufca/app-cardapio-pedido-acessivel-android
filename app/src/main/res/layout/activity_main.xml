@@ -156,7 +156,7 @@
                 android:layout_width="22dp"
                 android:layout_height="22dp"
                 android:contentDescription="@string/description_Image_icon_Whatsapp"
-                android:src="@drawable/icon_whatsapp" />
+                android:src="@drawable/ic_whatsapp" />
 
             <TextView
                 android:id="@+id/text_Number_of_Whatsapp"
@@ -190,7 +190,7 @@
                 android:layout_width="22dp"
                 android:layout_height="22dp"
                 android:contentDescription="@string/description_Image_icon_Instagram"
-                android:src="@drawable/icon_instagram" />
+                android:src="@drawable/ic_instagram" />
 
             <TextView
                 android:id="@+id/text_Instagram_of_Restaurant"

@@ -5,6 +5,7 @@ import android.view.ViewGroup
 import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
+import coil.load
 import com.temperoarretado.ordermealsrestaurantversion1.R
 import com.temperoarretado.ordermealsrestaurantversion1.databinding.ProductItemBinding
 import com.temperoarretado.ordermealsrestaurantversion1.model.Product
@@ -43,9 +44,16 @@ class ProductAdapter(
             val context = binding.root.context
             val product = item.product
 
-            binding.imgProduct.setImageResource(product.imageRes)
+            binding.imgProduct.load(product.imageUrl?.takeIf { it.isNotBlank() } ?: product.imageRes) {
+                crossfade(true)
+                placeholder(product.imageRes)
+                error(product.imageRes)
+            }
             binding.imgProduct.contentDescription =
-                context.getString(R.string.cd_product_image, product.name)
+                product.imageAudioDescription.ifBlank {
+                    context.getString(R.string.cd_product_image, product.name)
+                }
+
             binding.tvProductName.text = product.name
             binding.tvProductDescription.text = product.description
             binding.tvPrepTime.text =
