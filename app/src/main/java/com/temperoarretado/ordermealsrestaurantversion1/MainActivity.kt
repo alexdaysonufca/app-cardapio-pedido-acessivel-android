@@ -16,10 +16,12 @@ import com.temperoarretado.ordermealsrestaurantversion1.model.TableSession
 import com.temperoarretado.ordermealsrestaurantversion1.ui.login.ClientNameError
 import com.temperoarretado.ordermealsrestaurantversion1.ui.login.LoginValidator
 import com.temperoarretado.ordermealsrestaurantversion1.ui.login.TableCodeError
+import com.temperoarretado.ordermealsrestaurantversion1.util.AudioDescriptionPlayer
 
 class MainActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivityMainBinding
+    private lateinit var audioDescriptionPlayer: AudioDescriptionPlayer
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -28,8 +30,20 @@ class MainActivity : AppCompatActivity() {
         setContentView(binding.root)
 
         applyEdgeToEdgeInsets()
+        setupAccessibilitySemantics()
+        setupAudioDescription()
         setupInputListeners()
         setupClickListeners()
+    }
+
+    override fun onPause() {
+        super.onPause()
+        audioDescriptionPlayer.stop()
+    }
+
+    override fun onDestroy() {
+        audioDescriptionPlayer.release()
+        super.onDestroy()
     }
 
     private fun applyEdgeToEdgeInsets() {
@@ -38,6 +52,43 @@ class MainActivity : AppCompatActivity() {
             view.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
             insets
         }
+    }
+
+    private fun setupAccessibilitySemantics() {
+        binding.layoutContactWhatsapp.contentDescription = getString(
+            R.string.cd_contact_whatsapp,
+            getString(R.string.text_Number_of_Whatsapp)
+        )
+        binding.layoutContactInstagram.contentDescription = getString(
+            R.string.cd_contact_instagram,
+            getString(R.string.text_Instagram_of_Restaurant)
+        )
+        ViewCompat.setStateDescription(
+            binding.btnCoverAudioDescription,
+            getString(R.string.state_stopped_audio)
+        )
+    }
+
+    private fun setupAudioDescription() {
+        audioDescriptionPlayer = AudioDescriptionPlayer(
+            context = this,
+            onStateChanged = { activeId ->
+                val isPlaying = activeId == COVER_AUDIO_ID
+                binding.btnCoverAudioDescription.setText(
+                    if (isPlaying) R.string.btn_stop_audio_description else R.string.btn_cover_audio_description
+                )
+                binding.btnCoverAudioDescription.setIconResource(
+                    if (isPlaying) R.drawable.ic_stop_audio else R.drawable.ic_audio_description
+                )
+                ViewCompat.setStateDescription(
+                    binding.btnCoverAudioDescription,
+                    getString(if (isPlaying) R.string.state_playing_audio else R.string.state_stopped_audio)
+                )
+            },
+            onUnavailable = {
+                Toast.makeText(this, R.string.error_tts_unavailable, Toast.LENGTH_SHORT).show()
+            }
+        )
     }
 
     private fun setupInputListeners() {
@@ -58,6 +109,12 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun setupClickListeners() {
+        binding.btnCoverAudioDescription.setOnClickListener {
+            audioDescriptionPlayer.toggle(
+                itemId = COVER_AUDIO_ID,
+                descriptionText = getString(R.string.description_Image_cover)
+            )
+        }
         binding.buttonLogin.setOnClickListener {
             attemptLogin()
         }
@@ -107,5 +164,9 @@ class MainActivity : AppCompatActivity() {
         } catch (_: ActivityNotFoundException) {
             Toast.makeText(this, R.string.error_open_external_app, Toast.LENGTH_SHORT).show()
         }
+    }
+
+    companion object {
+        private const val COVER_AUDIO_ID = "cover_image"
     }
 }

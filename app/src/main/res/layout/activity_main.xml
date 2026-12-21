@@ -30,6 +30,7 @@
             android:id="@+id/text_Name_of_Restaurant"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:accessibilityHeading="true"
             android:gravity="center"
             android:text="@string/text_Name_of_Restaurant"
             android:textColor="@color/orange1"
@@ -54,12 +55,32 @@
             app:layout_constraintWidth_max="360dp"
             app:shapeAppearanceOverlay="@style/ShapeAppearance.Material3.Corner.Large" />
 
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn_cover_audio_description"
+            style="@style/Widget.Material3.Button.OutlinedButton"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:minHeight="48dp"
+            android:text="@string/btn_cover_audio_description"
+            android:textColor="@color/orange1"
+            android:textSize="14sp"
+            app:cornerRadius="12dp"
+            app:icon="@drawable/ic_audio_description"
+            app:iconGravity="textStart"
+            app:iconTint="@color/orange1"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/image_Cover"
+            app:layout_constraintWidth_max="360dp"
+            app:strokeColor="@color/orange1" />
+
         <com.google.android.material.textfield.TextInputLayout
             android:id="@+id/input_layout_client_name"
             style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_marginTop="20dp"
+            android:layout_marginTop="16dp"
             android:hint="@string/edit_Name_of_Client"
             app:boxBackgroundColor="@color/white"
             app:boxCornerRadiusBottomEnd="12dp"
@@ -71,7 +92,7 @@
             app:hintTextColor="@color/brown1"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/image_Cover"
+            app:layout_constraintTop_toBottomOf="@id/btn_cover_audio_description"
             app:layout_constraintWidth_max="360dp">
 
             <com.google.android.material.textfield.TextInputEditText
@@ -122,8 +143,10 @@
         <com.google.android.material.button.MaterialButton
             android:id="@+id/button_Login"
             android:layout_width="0dp"
-            android:layout_height="54dp"
+            android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
+            android:minHeight="48dp"
+            android:paddingVertical="12dp"
             android:text="@string/button_Login"
             android:textColor="@color/white"
             android:textSize="18sp"
@@ -155,7 +178,7 @@
                 android:id="@+id/image_Icon_whatsapp"
                 android:layout_width="22dp"
                 android:layout_height="22dp"
-                android:contentDescription="@string/description_Image_icon_Whatsapp"
+                android:importantForAccessibility="no"
                 android:src="@drawable/ic_whatsapp" />
 
             <TextView
@@ -163,6 +186,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="8dp"
+                android:importantForAccessibility="no"
                 android:text="@string/text_Number_of_Whatsapp"
                 android:textColor="@color/white"
                 android:textSize="15sp" />
@@ -189,7 +213,7 @@
                 android:id="@+id/image_Icon_instagram"
                 android:layout_width="22dp"
                 android:layout_height="22dp"
-                android:contentDescription="@string/description_Image_icon_Instagram"
+                android:importantForAccessibility="no"
                 android:src="@drawable/ic_instagram" />
 
             <TextView
@@ -197,6 +221,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="8dp"
+                android:importantForAccessibility="no"
                 android:text="@string/text_Instagram_of_Restaurant"
                 android:textColor="@color/white"
                 android:textSize="15sp" />

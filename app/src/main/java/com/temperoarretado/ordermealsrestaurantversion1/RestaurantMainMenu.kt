@@ -4,6 +4,7 @@ import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 import android.view.View
+import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
@@ -13,14 +14,18 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import androidx.recyclerview.widget.LinearLayoutManager
+import com.google.android.material.chip.Chip
 import com.temperoarretado.ordermealsrestaurantversion1.databinding.ActivityRestaurantMainMenuBinding
+import com.temperoarretado.ordermealsrestaurantversion1.model.Product
 import com.temperoarretado.ordermealsrestaurantversion1.model.ProductCategory
 import com.temperoarretado.ordermealsrestaurantversion1.model.TableSession
 import com.temperoarretado.ordermealsrestaurantversion1.ui.cart.CartBottomSheetDialogFragment
+import com.temperoarretado.ordermealsrestaurantversion1.ui.menu.MenuUiState
 import com.temperoarretado.ordermealsrestaurantversion1.ui.menu.MenuViewModel
 import com.temperoarretado.ordermealsrestaurantversion1.ui.menu.MenuViewModelFactory
 import com.temperoarretado.ordermealsrestaurantversion1.ui.menu.ProductAdapter
 import com.temperoarretado.ordermealsrestaurantversion1.ui.orders.OrderHistoryBottomSheetDialogFragment
+import com.temperoarretado.ordermealsrestaurantversion1.util.AudioDescriptionPlayer
 import com.temperoarretado.ordermealsrestaurantversion1.util.CurrencyFormatter
 import kotlinx.coroutines.launch
 
@@ -29,7 +34,10 @@ class RestaurantMainMenu : AppCompatActivity() {
     private lateinit var binding: ActivityRestaurantMainMenuBinding
     private val viewModel: MenuViewModel by viewModels { MenuViewModelFactory(applicationContext) }
     private lateinit var productAdapter: ProductAdapter
+    private lateinit var audioDescriptionPlayer: AudioDescriptionPlayer
     private var tableSession: TableSession? = null
+    private var activeAudioProductId: String? = null
+    private var latestUiState: MenuUiState = MenuUiState()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -38,6 +46,7 @@ class RestaurantMainMenu : AppCompatActivity() {
         setContentView(binding.root)
 
         applyEdgeToEdgeInsets()
+        setupAudioDescription()
         setupSessionHeader()
         setupRecyclerView()
         setupCategoryFilters()
@@ -47,12 +56,35 @@ class RestaurantMainMenu : AppCompatActivity() {
         observeUiState()
     }
 
+    override fun onPause() {
+        super.onPause()
+        audioDescriptionPlayer.stop()
+    }
+
+    override fun onDestroy() {
+        audioDescriptionPlayer.release()
+        super.onDestroy()
+    }
+
     private fun applyEdgeToEdgeInsets() {
         ViewCompat.setOnApplyWindowInsetsListener(binding.root) { view, insets ->
             val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
             view.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
             insets
         }
+    }
+
+    private fun setupAudioDescription() {
+        audioDescriptionPlayer = AudioDescriptionPlayer(
+            context = this,
+            onStateChanged = { activeId ->
+                activeAudioProductId = activeId
+                submitProductsToAdapter(latestUiState)
+            },
+            onUnavailable = {
+                Toast.makeText(this, R.string.error_tts_unavailable, Toast.LENGTH_SHORT).show()
+            }
+        )
     }
 
     private fun setupSessionHeader() {
@@ -72,7 +104,8 @@ class RestaurantMainMenu : AppCompatActivity() {
     private fun setupRecyclerView() {
         productAdapter = ProductAdapter(
             onIncreaseClick = viewModel::increaseQuantity,
-            onDecreaseClick = viewModel::decreaseQuantity
+            onDecreaseClick = viewModel::decreaseQuantity,
+            onAudioDescriptionClick = ::toggleProductAudioDescription
         )
         binding.recyclerViewProducts.apply {
             layoutManager = LinearLayoutManager(this@RestaurantMainMenu)
@@ -81,9 +114,18 @@ class RestaurantMainMenu : AppCompatActivity() {
         }
     }
 
+    private fun toggleProductAudioDescription(product: Product) {
+        val text = product.imageAudioDescription.ifBlank {
+            getString(R.string.cd_product_image, product.name)
+        }
+        audioDescriptionPlayer.toggle(itemId = product.id, descriptionText = text)
+    }
+
     private fun setupCategoryFilters() {
+        updateChipAccessibilityStates(binding.chipGroupCategories.checkedChipId)
         binding.chipGroupCategories.setOnCheckedStateChangeListener { _, checkedIds ->
             val checkedId = checkedIds.firstOrNull() ?: return@setOnCheckedStateChangeListener
+            updateChipAccessibilityStates(checkedId)
             val category = when (checkedId) {
                 R.id.chip_starter -> ProductCategory.STARTER
                 R.id.chip_main_course -> ProductCategory.MAIN_COURSE
@@ -92,6 +134,18 @@ class RestaurantMainMenu : AppCompatActivity() {
                 else -> null
             }
             viewModel.selectCategory(category)
+        }
+    }
+
+    private fun updateChipAccessibilityStates(checkedId: Int) {
+        for (index in 0 until binding.chipGroupCategories.childCount) {
+            val chip = binding.chipGroupCategories.getChildAt(index) as? Chip ?: continue
+            ViewCompat.setStateDescription(
+                chip,
+                getString(
+                    if (chip.id == checkedId) R.string.state_selected else R.string.state_not_selected
+                )
+            )
         }
     }
 
@@ -126,12 +180,13 @@ class RestaurantMainMenu : AppCompatActivity() {
         lifecycleScope.launch {
             repeatOnLifecycle(Lifecycle.State.STARTED) {
                 viewModel.uiState.collect { state ->
+                    latestUiState = state
                     binding.progressSync.visibility =
                         if (state.isLoading) View.VISIBLE else View.GONE
                     binding.cardOfflineBanner.visibility =
                         if (state.isOfflineMode && !state.isLoading) View.VISIBLE else View.GONE
                     binding.textListTitle.text = getString(categoryTitleRes(state.selectedCategory))
-                    productAdapter.submitList(state.productItems)
+                    submitProductsToAdapter(state)
 
                     binding.cardCartBar.visibility =
                         if (state.hasItemsInCart) View.VISIBLE else View.GONE
@@ -147,6 +202,14 @@ class RestaurantMainMenu : AppCompatActivity() {
                 }
             }
         }
+    }
+
+    private fun submitProductsToAdapter(state: MenuUiState) {
+        productAdapter.submitList(
+            state.productItems.map { item ->
+                item.copy(isPlayingAudioDescription = item.product.id == activeAudioProductId)
+            }
+        )
     }
 
     private fun categoryTitleRes(category: ProductCategory?): Int = when (category) {

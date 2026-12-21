@@ -7,7 +7,7 @@
     <string name="description_Image_icon_Whatsapp">Logo do WhatsApp</string>
     <string name="text_Number_of_Whatsapp">(85) 9999-9999</string>
     <string name="description_Image_icon_Instagram">Logo do Instagram</string>
-    <string name="description_Image_cover">Foto inicial do aplicativo. Várias refeições em uma mesa</string>
+    <string name="description_Image_cover">Mesa farta de restaurante nordestino com diversos pratos típicos servidos em travessas coloridas, acompanhados de temperos regionais e bebidas geladas.</string>
     <string name="edit_Password_of_Table">Senha da Mesa</string>
     <string name="edit_Name_of_Client">Nome</string>
     <string name="text_Menu_of_Restaurant">Cardápio</string>
@@ -57,4 +57,19 @@
     <string name="order_item_line_format">%1$dx %2$s</string>
     <string name="offline_banner_message">Modo offline: exibindo cardápio salvo localmente.</string>
     <string name="btn_retry_sync">Tentar novamente</string>
+    <string name="btn_audio_description">Audiodescrição</string>
+    <string name="btn_stop_audio_description">Parar áudio</string>
+    <string name="btn_cover_audio_description">Ouvir audiodescrição da imagem</string>
+    <string name="cd_audio_description_product">Ouvir audiodescrição da imagem de %1$s</string>
+    <string name="cd_stop_audio_description_product">Parar audiodescrição de %1$s</string>
+    <string name="cd_decrease_product_quantity">Diminuir quantidade de %1$s, atual %2$d</string>
+    <string name="cd_increase_product_quantity">Aumentar quantidade de %1$s, atual %2$d</string>
+    <string name="cd_product_quantity">Quantidade selecionada: %1$d</string>
+    <string name="cd_contact_whatsapp">Abrir WhatsApp do restaurante: %1$s</string>
+    <string name="cd_contact_instagram">Abrir Instagram do restaurante: %1$s</string>
+    <string name="state_selected">Selecionado</string>
+    <string name="state_not_selected">Não selecionado</string>
+    <string name="state_playing_audio">Reproduzindo audiodescrição</string>
+    <string name="state_stopped_audio">Audiodescrição parada</string>
+    <string name="error_tts_unavailable">Síntese de voz em português indisponível neste dispositivo.</string>
 </resources>
