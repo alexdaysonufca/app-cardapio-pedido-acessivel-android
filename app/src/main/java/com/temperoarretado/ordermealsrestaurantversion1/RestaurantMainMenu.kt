@@ -43,6 +43,7 @@ class RestaurantMainMenu : AppCompatActivity() {
         setupCategoryFilters()
         setupCartBar()
         setupOrderHistoryButton()
+        setupOfflineBanner()
         observeUiState()
     }
 
@@ -115,10 +116,20 @@ class RestaurantMainMenu : AppCompatActivity() {
         }
     }
 
+    private fun setupOfflineBanner() {
+        binding.btnRetrySync.setOnClickListener {
+            viewModel.syncMenu()
+        }
+    }
+
     private fun observeUiState() {
         lifecycleScope.launch {
             repeatOnLifecycle(Lifecycle.State.STARTED) {
                 viewModel.uiState.collect { state ->
+                    binding.progressSync.visibility =
+                        if (state.isLoading) View.VISIBLE else View.GONE
+                    binding.cardOfflineBanner.visibility =
+                        if (state.isOfflineMode && !state.isLoading) View.VISIBLE else View.GONE
                     binding.textListTitle.text = getString(categoryTitleRes(state.selectedCategory))
                     productAdapter.submitList(state.productItems)
 

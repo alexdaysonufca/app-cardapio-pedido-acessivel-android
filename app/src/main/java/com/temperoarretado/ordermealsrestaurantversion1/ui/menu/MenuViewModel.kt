@@ -9,6 +9,7 @@ import com.temperoarretado.ordermealsrestaurantversion1.data.OrderRepository
 import com.temperoarretado.ordermealsrestaurantversion1.data.RoomMenuRepository
 import com.temperoarretado.ordermealsrestaurantversion1.data.RoomOrderRepository
 import com.temperoarretado.ordermealsrestaurantversion1.data.local.AppDatabase
+import com.temperoarretado.ordermealsrestaurantversion1.data.remote.RetrofitRemoteDataSource
 import com.temperoarretado.ordermealsrestaurantversion1.model.CartItem
 import com.temperoarretado.ordermealsrestaurantversion1.model.Order
 import com.temperoarretado.ordermealsrestaurantversion1.model.OrderStatus
@@ -28,7 +29,9 @@ data class MenuUiState(
     val products: List<Product> = emptyList(),
     val cartQuantities: Map<String, Int> = emptyMap(),
     val cartItems: List<CartItem> = emptyList(),
-    val tableOrders: List<Order> = emptyList()
+    val tableOrders: List<Order> = emptyList(),
+    val isLoading: Boolean = false,
+    val isOfflineMode: Boolean = false
 ) {
     val productItems: List<ProductListItem>
         get() = products.map { product ->
@@ -63,6 +66,7 @@ class MenuViewModel(
     init {
         viewModelScope.launch {
             menuRepository.ensureSeeded()
+            syncMenu()
         }
         viewModelScope.launch {
             menuRepository.observeAllProducts().collect { products ->
@@ -74,6 +78,19 @@ class MenuViewModel(
                         cartItems = buildCartItems(current.cartQuantities)
                     )
                 }
+            }
+        }
+    }
+
+    fun syncMenu() {
+        viewModelScope.launch {
+            _uiState.update { it.copy(isLoading = true) }
+            val result = menuRepository.syncMenu()
+            _uiState.update { current ->
+                current.copy(
+                    isLoading = false,
+                    isOfflineMode = result.isFailure
+                )
             }
         }
     }
@@ -127,11 +144,11 @@ class MenuViewModel(
             session = session,
             items = currentItems,
             notes = notes.trim(),
-            status = OrderStatus.CONFIRMED
+            status = OrderStatus.PENDING
         )
         clearCart()
         viewModelScope.launch {
-            orderRepository.saveOrder(order)
+            orderRepository.submitAndSyncOrder(order)
         }
         return order
     }
@@ -171,9 +188,10 @@ class MenuViewModelFactory(
     @Suppress("UNCHECKED_CAST")
     override fun <T : ViewModel> create(modelClass: Class<T>): T {
         val db = AppDatabase.getInstance(context)
+        val remoteDataSource = RetrofitRemoteDataSource()
         return MenuViewModel(
-            menuRepository = RoomMenuRepository(db.productDao()),
-            orderRepository = RoomOrderRepository(db.orderDao())
+            menuRepository = RoomMenuRepository(db.productDao(), remoteDataSource),
+            orderRepository = RoomOrderRepository(db.orderDao(), remoteDataSource)
         ) as T
     }
 }

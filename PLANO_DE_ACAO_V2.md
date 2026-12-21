@@ -12,7 +12,7 @@
 | :--- | :--- | :--- |
 | **Etapa 1** | Version Catalog (`libs.versions.toml`) e Atualização de Gradle/AGP/Kotlin/SDK | Concluída |
 | **Etapa 2** | Persistência Local com Room (Cache do Cardápio e Histórico de Pedidos) | Concluída |
-| **Etapa 3** | Integração com Backend Remoto (API REST com Retrofit ou Firebase Firestore) | Pendente de autorização |
+| **Etapa 3** | Integração com Backend Remoto (API REST com Retrofit ou Firebase Firestore) | Concluída |
 | **Etapa 4** | Imagens Reais por Prato (Coil) e Otimização de Ícones (Vector Drawables/WebP) | Pendente de autorização |
 | **Etapa 5** | Acessibilidade (WCAG 2.1/2.2 AA — W3C & W3C Brasil / eMAG) | Pendente de autorização |
 | **Etapa 6** | Testes Automatizados da v2 (Coroutines, Mappers, Repositórios, ViewModel e Acessibilidade) | Pendente de autorização |

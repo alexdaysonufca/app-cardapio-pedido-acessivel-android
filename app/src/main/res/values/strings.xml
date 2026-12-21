@@ -55,4 +55,6 @@
     <string name="order_status_confirmed">Confirmado</string>
     <string name="order_notes_label">Obs.: %1$s</string>
     <string name="order_item_line_format">%1$dx %2$s</string>
+    <string name="offline_banner_message">Modo offline: exibindo cardápio salvo localmente.</string>
+    <string name="btn_retry_sync">Tentar novamente</string>
 </resources>

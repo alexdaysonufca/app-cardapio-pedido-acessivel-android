@@ -3,6 +3,7 @@ package com.temperoarretado.ordermealsrestaurantversion1.data
 import com.temperoarretado.ordermealsrestaurantversion1.data.local.dao.ProductDao
 import com.temperoarretado.ordermealsrestaurantversion1.data.local.toDomain
 import com.temperoarretado.ordermealsrestaurantversion1.data.local.toEntity
+import com.temperoarretado.ordermealsrestaurantversion1.data.remote.RemoteMenuDataSource
 import com.temperoarretado.ordermealsrestaurantversion1.model.Product
 import com.temperoarretado.ordermealsrestaurantversion1.model.ProductCategory
 import kotlinx.coroutines.flow.Flow
@@ -13,10 +14,12 @@ interface MenuRepository {
     fun observeProductsByCategory(category: ProductCategory?): Flow<List<Product>>
     suspend fun ensureSeeded()
     suspend fun saveProducts(products: List<Product>)
+    suspend fun syncMenu(): Result<Unit>
 }
 
 class RoomMenuRepository(
-    private val productDao: ProductDao
+    private val productDao: ProductDao,
+    private val remoteDataSource: RemoteMenuDataSource? = null
 ) : MenuRepository {
 
     override fun observeAllProducts(): Flow<List<Product>> {
@@ -40,5 +43,16 @@ class RoomMenuRepository(
 
     override suspend fun saveProducts(products: List<Product>) {
         productDao.upsertAll(products.map { it.toEntity() })
+    }
+
+    override suspend fun syncMenu(): Result<Unit> {
+        val remote = remoteDataSource
+            ?: return Result.failure(IllegalStateException("Fonte remota não configurada."))
+        return runCatching {
+            val remoteProducts = remote.fetchMenu()
+            if (remoteProducts.isNotEmpty()) {
+                productDao.upsertAll(remoteProducts.map { it.toEntity() })
+            }
+        }
     }
 }

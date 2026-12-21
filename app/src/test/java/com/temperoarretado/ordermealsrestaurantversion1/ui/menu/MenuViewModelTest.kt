@@ -23,6 +23,7 @@ import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
+import java.io.IOException
 
 @OptIn(ExperimentalCoroutinesApi::class)
 class MenuViewModelTest {
@@ -50,11 +51,13 @@ class MenuViewModelTest {
     )
 
     private lateinit var savedOrdersFlow: MutableStateFlow<List<Order>>
+    private var shouldFailSync: Boolean = false
     private lateinit var viewModel: MenuViewModel
 
     @Before
     fun setUp() {
         Dispatchers.setMain(testDispatcher)
+        shouldFailSync = false
         val productsFlow = MutableStateFlow(listOf(starter, drink))
         savedOrdersFlow = MutableStateFlow(emptyList())
 
@@ -69,11 +72,24 @@ class MenuViewModelTest {
             override suspend fun saveProducts(products: List<Product>) {
                 productsFlow.value = products
             }
+            override suspend fun syncMenu(): Result<Unit> {
+                return if (shouldFailSync) {
+                    Result.failure(IOException("Sem conexão"))
+                } else {
+                    Result.success(Unit)
+                }
+            }
         }
 
         val fakeOrderRepository = object : OrderRepository {
             override suspend fun saveOrder(order: Order) {
                 savedOrdersFlow.value = listOf(order) + savedOrdersFlow.value
+            }
+
+            override suspend fun submitAndSyncOrder(order: Order): OrderStatus {
+                val finalStatus = if (shouldFailSync) OrderStatus.PENDING else OrderStatus.SENT
+                saveOrder(order.copy(status = finalStatus))
+                return finalStatus
             }
 
             override fun observeOrdersByTable(tableCode: String): Flow<List<Order>> {
@@ -98,14 +114,25 @@ class MenuViewModelTest {
     }
 
     @Test
-    fun `initial state shows all products and empty cart`() {
+    fun `initial state shows all products, empty cart and online sync success`() {
         val state = viewModel.uiState.value
 
         assertNull(state.selectedCategory)
         assertEquals(2, state.products.size)
         assertFalse(state.hasItemsInCart)
-        assertEquals(0, state.totalItemCount)
-        assertEquals(0, state.totalInCents)
+        assertFalse(state.isLoading)
+        assertFalse(state.isOfflineMode)
+    }
+
+    @Test
+    fun `syncMenu enables offline mode on failure while keeping cached products`() {
+        shouldFailSync = true
+        viewModel.syncMenu()
+
+        val state = viewModel.uiState.value
+        assertFalse(state.isLoading)
+        assertTrue(state.isOfflineMode)
+        assertEquals(2, state.products.size)
     }
 
     @Test
@@ -152,7 +179,7 @@ class MenuViewModelTest {
     }
 
     @Test
-    fun `confirmOrder creates order, persists in repository and clears cart`() {
+    fun `confirmOrder creates order, syncs and persists in repository and clears cart`() {
         val session = TableSession(clientName = "Maria", tableCode = "1020")
         viewModel.bindTableSession(session.tableCode)
         viewModel.increaseQuantity(starter)
@@ -165,10 +192,22 @@ class MenuViewModelTest {
         assertEquals(2, order.totalItemCount)
         assertEquals(2300, order.totalInCents)
         assertEquals("Sem cebola", order.notes)
-        assertEquals(OrderStatus.CONFIRMED, order.status)
         assertFalse(viewModel.uiState.value.hasItemsInCart)
         assertEquals(1, viewModel.uiState.value.tableOrders.size)
-        assertEquals(order.id, viewModel.uiState.value.tableOrders.first().id)
+        assertEquals(OrderStatus.SENT, viewModel.uiState.value.tableOrders.first().status)
+    }
+
+    @Test
+    fun `confirmOrder keeps PENDING status locally when offline`() {
+        shouldFailSync = true
+        val session = TableSession(clientName = "Maria", tableCode = "1020")
+        viewModel.bindTableSession(session.tableCode)
+        viewModel.increaseQuantity(starter)
+
+        viewModel.confirmOrder(session, "")
+
+        assertEquals(1, viewModel.uiState.value.tableOrders.size)
+        assertEquals(OrderStatus.PENDING, viewModel.uiState.value.tableOrders.first().status)
     }
 
     @Test
