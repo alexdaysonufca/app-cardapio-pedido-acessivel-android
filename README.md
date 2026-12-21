@@ -120,7 +120,7 @@ As fotografias dos pratos carregadas via URL são provenientes do **Wikimedia Co
 ## Autor
 
 **Antonio Alex Dayson Tomaz**
-Universidade Federal do Cariri (UFCA) • [GitHub (@alexdaysonufca)](https://github.com/alexdaysonufca)
+Estudante do curso de Análise e Desenvolvimento de Sistemas — Universidade Federal do Cariri (UFCA) • [GitHub (@alexdaysonufca)](https://github.com/alexdaysonufca)
 
 ---
 
