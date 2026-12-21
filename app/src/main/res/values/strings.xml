@@ -1,7 +1,7 @@
 <resources>
-    <string name="app_Name">OrderMealsRestaurant</string>
+    <string name="app_name">Tempero Arretado</string>
     <string name="button_Login">Entrar</string>
-    <string name="text_Welcome">Bem vindo ao</string>
+    <string name="text_Welcome">Bem-vindo ao</string>
     <string name="text_Instagram_of_Restaurant">\@temperoarretado</string>
     <string name="text_Name_of_Restaurant">Tempero \nArretado</string>
     <string name="description_Image_icon_Whatsapp">Logo do WhatsApp</string>
@@ -11,10 +11,6 @@
     <string name="edit_Password_of_Table">Senha da Mesa</string>
     <string name="edit_Name_of_Client">Nome</string>
     <string name="text_Menu_of_Restaurant">Cardápio</string>
-    <string name="text_Starter">Entrada</string>
-    <string name="text_Name_starter1">Acarajé - R$ 14,00</string>
-    <string name="text_Ingredients_starter1">Bolinho frito de massa de feijão-fradinho recheado com vatapá, camarão seco, caruru e salada.\nTempo de preparo: 30 minutos.</string>
-    <string name="textEntrada">Entrada</string>
     <string name="category_all">Todos</string>
     <string name="category_starter">Entradas</string>
     <string name="category_main_course">Prato Principal</string>
@@ -24,14 +20,16 @@
     <string name="cd_product_image">Imagem do prato %1$s</string>
     <string name="cd_decrease_quantity">Diminuir quantidade</string>
     <string name="cd_increase_quantity">Aumentar quantidade</string>
+    <string name="symbol_minus" translatable="false">-</string>
+    <string name="symbol_plus" translatable="false">+</string>
     <string name="error_client_name_empty">Informe o seu nome</string>
     <string name="error_client_name_short">O nome deve ter pelo menos 2 caracteres</string>
     <string name="error_table_code_empty">Informe a senha da mesa</string>
     <string name="error_table_code_short">A senha da mesa deve ter pelo menos 4 caracteres</string>
     <string name="session_header_format">Olá, %1$s • Mesa %2$s</string>
     <string name="error_open_external_app">Não foi possível abrir o aplicativo</string>
-    <string name="whatsapp_url">https://wa.me/558599999999</string>
-    <string name="instagram_url">https://instagram.com/temperoarretado</string>
+    <string name="whatsapp_url" translatable="false">https://wa.me/558599999999</string>
+    <string name="instagram_url" translatable="false">https://instagram.com/temperoarretado</string>
     <string name="cart_items_singular">%1$d item</string>
     <string name="cart_items_plural">%1$d itens</string>
     <string name="btn_view_cart">Ver pedido</string>
@@ -40,11 +38,10 @@
     <string name="cart_total_label">Total</string>
     <string name="btn_clear_cart">Limpar</string>
     <string name="btn_confirm_order">Confirmar Pedido</string>
-    <string name="cd_remove_item">Remover item</string>
     <string name="order_confirmed_title">Pedido enviado!</string>
     <string name="order_confirmed_message">Pedido #%1$s recebido para %2$s (Mesa %3$s).\n\nItens: %4$d\nTotal: %5$s</string>
     <string name="order_confirmed_notes_suffix">\nObservações: %1$s</string>
     <string name="btn_new_order">Novo pedido</string>
     <string name="default_client_name">Cliente</string>
-    <string name="default_table_code">0000</string>
+    <string name="default_table_code" translatable="false">0000</string>
 </resources>
