@@ -14,9 +14,20 @@
 ![Testes](https://img.shields.io/badge/Testes-JUnit%20%2B%20Espresso-25A162?style=flat&logo=junit5&logoColor=white)
 ![Acessibilidade](https://img.shields.io/badge/WCAG%202.1%20AA-eMAG-005A9C?style=flat&logo=w3c&logoColor=white)
 ![Audiodescrição](https://img.shields.io/badge/Audiodescri%C3%A7%C3%A3o-pt--BR-6A1B9A?style=flat)
+[![Release v2.0.0](https://img.shields.io/badge/Release-v2.0.0%20APK-E65100?style=flat&logo=github&logoColor=white)](https://github.com/alexdaysonufca/app-cardapio-pedido-acessivel-android/releases/tag/v2.0.0)
 ![Licença](https://img.shields.io/badge/License-PolyForm%20Noncommercial%201.0.0-B71C1C?style=flat)
 
 Aplicativo Android desenvolvido em **Kotlin** com foco em **culinária típica do Ceará**, arquitetura **MVVM**, funcionamento **offline-first** (Room + Retrofit) e **acessibilidade** alinhada às diretrizes **WCAG 2.1/2.2 nível AA (W3C)** e **W3C Brasil / eMAG**, incluindo **audiodescrição de imagens em `pt-BR`**.
+
+> **Testar agora no Android (10+):** baixe o `app-debug.apk` diretamente na [**Release v2.0.0**](https://github.com/alexdaysonufca/app-cardapio-pedido-acessivel-android/releases/tag/v2.0.0).
+
+---
+
+## Capturas de Tela
+
+| Login e Audiodescrição | Cardápio Cearense | Resumo do Pedido | Histórico da Mesa (Room) |
+| :---: | :---: | :---: | :---: |
+| <img src="docs/screenshots/01_login.png" width="200" alt="Tela de login da Casa do Tempero Arretado com imagem de capa, botão de audiodescrição e campos de nome e senha da mesa" /> | <img src="docs/screenshots/02_cardapio.png" width="200" alt="Tela do cardápio com filtros por categoria, fotos reais de Cartola Nordestina e Cocada Branca Cremosa, botão de audiodescrição e controles de quantidade" /> | <img src="docs/screenshots/03_carrinho.png" width="200" alt="Modal de resumo do pedido com itens selecionados, campo de observações, total em reais e botão confirmar pedido" /> | <img src="docs/screenshots/04_meus_pedidos.png" width="200" alt="Modal de histórico de pedidos da mesa salvo localmente no banco Room exibindo código, status, itens e valor total" /> |
 
 ---
 
