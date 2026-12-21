@@ -1,9 +1,21 @@
 package com.temperoarretado.ordermealsrestaurantversion1.ui.menu
 
 import com.temperoarretado.ordermealsrestaurantversion1.data.MenuRepository
+import com.temperoarretado.ordermealsrestaurantversion1.data.OrderRepository
+import com.temperoarretado.ordermealsrestaurantversion1.model.Order
+import com.temperoarretado.ordermealsrestaurantversion1.model.OrderStatus
 import com.temperoarretado.ordermealsrestaurantversion1.model.Product
 import com.temperoarretado.ordermealsrestaurantversion1.model.ProductCategory
 import com.temperoarretado.ordermealsrestaurantversion1.model.TableSession
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.test.UnconfinedTestDispatcher
+import kotlinx.coroutines.test.resetMain
+import kotlinx.coroutines.test.setMain
+import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
@@ -12,7 +24,10 @@ import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
 
+@OptIn(ExperimentalCoroutinesApi::class)
 class MenuViewModelTest {
+
+    private val testDispatcher = UnconfinedTestDispatcher()
 
     private val starter = Product(
         id = "p1",
@@ -34,18 +49,52 @@ class MenuViewModelTest {
         imageRes = 0
     )
 
+    private lateinit var savedOrdersFlow: MutableStateFlow<List<Order>>
     private lateinit var viewModel: MenuViewModel
 
     @Before
     fun setUp() {
-        val fakeRepository = object : MenuRepository {
-            private val items = listOf(starter, drink)
-            override fun getAllProducts(): List<Product> = items
-            override fun getProductsByCategory(category: ProductCategory?): List<Product> {
-                return if (category == null) items else items.filter { it.category == category }
+        Dispatchers.setMain(testDispatcher)
+        val productsFlow = MutableStateFlow(listOf(starter, drink))
+        savedOrdersFlow = MutableStateFlow(emptyList())
+
+        val fakeMenuRepository = object : MenuRepository {
+            override fun observeAllProducts(): Flow<List<Product>> = productsFlow
+            override fun observeProductsByCategory(category: ProductCategory?): Flow<List<Product>> {
+                return productsFlow.map { list ->
+                    if (category == null) list else list.filter { it.category == category }
+                }
+            }
+            override suspend fun ensureSeeded() = Unit
+            override suspend fun saveProducts(products: List<Product>) {
+                productsFlow.value = products
             }
         }
-        viewModel = MenuViewModel(fakeRepository)
+
+        val fakeOrderRepository = object : OrderRepository {
+            override suspend fun saveOrder(order: Order) {
+                savedOrdersFlow.value = listOf(order) + savedOrdersFlow.value
+            }
+
+            override fun observeOrdersByTable(tableCode: String): Flow<List<Order>> {
+                return savedOrdersFlow.map { list ->
+                    list.filter { it.session.tableCode == tableCode }
+                }
+            }
+
+            override suspend fun updateOrderStatus(orderId: String, status: OrderStatus) {
+                savedOrdersFlow.value = savedOrdersFlow.value.map { order ->
+                    if (order.id == orderId) order.copy(status = status) else order
+                }
+            }
+        }
+
+        viewModel = MenuViewModel(fakeMenuRepository, fakeOrderRepository)
+    }
+
+    @After
+    fun tearDown() {
+        Dispatchers.resetMain()
     }
 
     @Test
@@ -103,8 +152,9 @@ class MenuViewModelTest {
     }
 
     @Test
-    fun `confirmOrder creates order and clears cart`() {
+    fun `confirmOrder creates order, persists in repository and clears cart`() {
         val session = TableSession(clientName = "Maria", tableCode = "1020")
+        viewModel.bindTableSession(session.tableCode)
         viewModel.increaseQuantity(starter)
         viewModel.increaseQuantity(drink)
 
@@ -115,7 +165,10 @@ class MenuViewModelTest {
         assertEquals(2, order.totalItemCount)
         assertEquals(2300, order.totalInCents)
         assertEquals("Sem cebola", order.notes)
+        assertEquals(OrderStatus.CONFIRMED, order.status)
         assertFalse(viewModel.uiState.value.hasItemsInCart)
+        assertEquals(1, viewModel.uiState.value.tableOrders.size)
+        assertEquals(order.id, viewModel.uiState.value.tableOrders.first().id)
     }
 
     @Test

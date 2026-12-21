@@ -46,4 +46,13 @@
     <string name="btn_new_order">Novo pedido</string>
     <string name="default_client_name">Cliente</string>
     <string name="default_table_code" translatable="false">0000</string>
+    <string name="btn_order_history">Meus pedidos</string>
+    <string name="order_history_title">Pedidos da Mesa</string>
+    <string name="order_history_empty">Nenhum pedido enviado nesta mesa ainda.</string>
+    <string name="order_number_format">Pedido #%1$s</string>
+    <string name="order_status_pending">Pendente</string>
+    <string name="order_status_sent">Enviado</string>
+    <string name="order_status_confirmed">Confirmado</string>
+    <string name="order_notes_label">Obs.: %1$s</string>
+    <string name="order_item_line_format">%1$dx %2$s</string>
 </resources>

@@ -40,6 +40,19 @@
             android:visibility="gone"
             tools:text="Olá, Maria • Mesa 1234"
             tools:visibility="visible" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn_order_history"
+            style="@style/Widget.Material3.Button.OutlinedButton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:minHeight="40dp"
+            android:text="@string/btn_order_history"
+            android:textColor="@color/white"
+            android:textSize="13sp"
+            app:cornerRadius="20dp"
+            app:strokeColor="@color/white" />
     </LinearLayout>
 
     <HorizontalScrollView

@@ -5,6 +5,7 @@ data class Order(
     val session: TableSession,
     val items: List<CartItem>,
     val notes: String = "",
+    val status: OrderStatus = OrderStatus.PENDING,
     val createdAtMillis: Long = System.currentTimeMillis()
 ) {
     val totalInCents: Int

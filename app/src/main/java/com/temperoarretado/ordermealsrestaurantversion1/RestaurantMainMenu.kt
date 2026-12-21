@@ -18,14 +18,16 @@ import com.temperoarretado.ordermealsrestaurantversion1.model.ProductCategory
 import com.temperoarretado.ordermealsrestaurantversion1.model.TableSession
 import com.temperoarretado.ordermealsrestaurantversion1.ui.cart.CartBottomSheetDialogFragment
 import com.temperoarretado.ordermealsrestaurantversion1.ui.menu.MenuViewModel
+import com.temperoarretado.ordermealsrestaurantversion1.ui.menu.MenuViewModelFactory
 import com.temperoarretado.ordermealsrestaurantversion1.ui.menu.ProductAdapter
+import com.temperoarretado.ordermealsrestaurantversion1.ui.orders.OrderHistoryBottomSheetDialogFragment
 import com.temperoarretado.ordermealsrestaurantversion1.util.CurrencyFormatter
 import kotlinx.coroutines.launch
 
 class RestaurantMainMenu : AppCompatActivity() {
 
     private lateinit var binding: ActivityRestaurantMainMenuBinding
-    private val viewModel: MenuViewModel by viewModels()
+    private val viewModel: MenuViewModel by viewModels { MenuViewModelFactory(applicationContext) }
     private lateinit var productAdapter: ProductAdapter
     private var tableSession: TableSession? = null
 
@@ -40,6 +42,7 @@ class RestaurantMainMenu : AppCompatActivity() {
         setupRecyclerView()
         setupCategoryFilters()
         setupCartBar()
+        setupOrderHistoryButton()
         observeUiState()
     }
 
@@ -59,6 +62,9 @@ class RestaurantMainMenu : AppCompatActivity() {
             binding.tvSessionInfo.text =
                 getString(R.string.session_header_format, clientName, tableCode)
             binding.tvSessionInfo.visibility = View.VISIBLE
+            viewModel.bindTableSession(tableCode)
+        } else {
+            viewModel.bindTableSession(getString(R.string.default_table_code))
         }
     }
 
@@ -98,6 +104,15 @@ class RestaurantMainMenu : AppCompatActivity() {
         }
         binding.cardCartBar.setOnClickListener(openCart)
         binding.btnViewCart.setOnClickListener(openCart)
+    }
+
+    private fun setupOrderHistoryButton() {
+        binding.btnOrderHistory.setOnClickListener {
+            if (supportFragmentManager.findFragmentByTag(OrderHistoryBottomSheetDialogFragment.TAG) == null) {
+                OrderHistoryBottomSheetDialogFragment()
+                    .show(supportFragmentManager, OrderHistoryBottomSheetDialogFragment.TAG)
+            }
+        }
     }
 
     private fun observeUiState() {

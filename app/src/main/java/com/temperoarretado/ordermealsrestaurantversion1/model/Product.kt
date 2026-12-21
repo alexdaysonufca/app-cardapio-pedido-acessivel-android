@@ -9,5 +9,7 @@ data class Product(
     val preparationTimeMinutes: Int,
     val priceInCents: Int,
     val category: ProductCategory,
-    @DrawableRes val imageRes: Int
+    @DrawableRes val imageRes: Int,
+    val imageUrl: String? = null,
+    val imageAudioDescription: String = ""
 )

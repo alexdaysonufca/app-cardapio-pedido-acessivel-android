@@ -1,24 +1,34 @@
 package com.temperoarretado.ordermealsrestaurantversion1.ui.menu
 
+import android.content.Context
 import androidx.lifecycle.ViewModel
-import com.temperoarretado.ordermealsrestaurantversion1.data.LocalMenuRepository
+import androidx.lifecycle.ViewModelProvider
+import androidx.lifecycle.viewModelScope
 import com.temperoarretado.ordermealsrestaurantversion1.data.MenuRepository
+import com.temperoarretado.ordermealsrestaurantversion1.data.OrderRepository
+import com.temperoarretado.ordermealsrestaurantversion1.data.RoomMenuRepository
+import com.temperoarretado.ordermealsrestaurantversion1.data.RoomOrderRepository
+import com.temperoarretado.ordermealsrestaurantversion1.data.local.AppDatabase
 import com.temperoarretado.ordermealsrestaurantversion1.model.CartItem
 import com.temperoarretado.ordermealsrestaurantversion1.model.Order
+import com.temperoarretado.ordermealsrestaurantversion1.model.OrderStatus
 import com.temperoarretado.ordermealsrestaurantversion1.model.Product
 import com.temperoarretado.ordermealsrestaurantversion1.model.ProductCategory
 import com.temperoarretado.ordermealsrestaurantversion1.model.TableSession
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.launch
 import java.util.UUID
 
 data class MenuUiState(
     val selectedCategory: ProductCategory? = null,
     val products: List<Product> = emptyList(),
     val cartQuantities: Map<String, Int> = emptyMap(),
-    val cartItems: List<CartItem> = emptyList()
+    val cartItems: List<CartItem> = emptyList(),
+    val tableOrders: List<Order> = emptyList()
 ) {
     val productItems: List<ProductListItem>
         get() = products.map { product ->
@@ -39,25 +49,50 @@ data class MenuUiState(
 }
 
 class MenuViewModel(
-    private val repository: MenuRepository = LocalMenuRepository()
+    private val menuRepository: MenuRepository,
+    private val orderRepository: OrderRepository
 ) : ViewModel() {
 
-    private val allProductsById: Map<String, Product> =
-        repository.getAllProducts().associateBy { it.id }
+    private var allProducts: List<Product> = emptyList()
+    private var allProductsById: Map<String, Product> = emptyMap()
+    private var ordersJob: Job? = null
 
-    private val _uiState = MutableStateFlow(
-        MenuUiState(
-            selectedCategory = null,
-            products = repository.getAllProducts()
-        )
-    )
+    private val _uiState = MutableStateFlow(MenuUiState())
     val uiState: StateFlow<MenuUiState> = _uiState.asStateFlow()
+
+    init {
+        viewModelScope.launch {
+            menuRepository.ensureSeeded()
+        }
+        viewModelScope.launch {
+            menuRepository.observeAllProducts().collect { products ->
+                allProducts = products
+                allProductsById = products.associateBy { it.id }
+                _uiState.update { current ->
+                    current.copy(
+                        products = filterProducts(products, current.selectedCategory),
+                        cartItems = buildCartItems(current.cartQuantities)
+                    )
+                }
+            }
+        }
+    }
+
+    fun bindTableSession(tableCode: String) {
+        if (tableCode.isBlank()) return
+        ordersJob?.cancel()
+        ordersJob = viewModelScope.launch {
+            orderRepository.observeOrdersByTable(tableCode).collect { orders ->
+                _uiState.update { current -> current.copy(tableOrders = orders) }
+            }
+        }
+    }
 
     fun selectCategory(category: ProductCategory?) {
         _uiState.update { current ->
             current.copy(
                 selectedCategory = category,
-                products = repository.getProductsByCategory(category)
+                products = filterProducts(allProducts, category)
             )
         }
     }
@@ -91,9 +126,13 @@ class MenuViewModel(
             id = UUID.randomUUID().toString().take(8).uppercase(),
             session = session,
             items = currentItems,
-            notes = notes.trim()
+            notes = notes.trim(),
+            status = OrderStatus.CONFIRMED
         )
         clearCart()
+        viewModelScope.launch {
+            orderRepository.saveOrder(order)
+        }
         return order
     }
 
@@ -107,14 +146,34 @@ class MenuViewModel(
                 updatedMap[productId] = newQty
             }
 
-            val updatedItems = updatedMap.mapNotNull { (id, qty) ->
-                allProductsById[id]?.let { product -> CartItem(product = product, quantity = qty) }
-            }
-
             current.copy(
                 cartQuantities = updatedMap,
-                cartItems = updatedItems
+                cartItems = buildCartItems(updatedMap)
             )
         }
+    }
+
+    private fun buildCartItems(quantities: Map<String, Int>): List<CartItem> {
+        return quantities.mapNotNull { (id, qty) ->
+            allProductsById[id]?.let { product -> CartItem(product = product, quantity = qty) }
+        }
+    }
+
+    private fun filterProducts(products: List<Product>, category: ProductCategory?): List<Product> {
+        if (category == null) return products
+        return products.filter { it.category == category }
+    }
+}
+
+class MenuViewModelFactory(
+    private val context: Context
+) : ViewModelProvider.Factory {
+    @Suppress("UNCHECKED_CAST")
+    override fun <T : ViewModel> create(modelClass: Class<T>): T {
+        val db = AppDatabase.getInstance(context)
+        return MenuViewModel(
+            menuRepository = RoomMenuRepository(db.productDao()),
+            orderRepository = RoomOrderRepository(db.orderDao())
+        ) as T
     }
 }
