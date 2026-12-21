@@ -30,6 +30,9 @@ class MenuRepositoryTest {
         override suspend fun countWithoutImageUrl(): Int =
             items.value.count { it.imageUrl.isNullOrBlank() }
 
+        override suspend fun countByName(name: String): Int =
+            items.value.count { it.name == name }
+
         override suspend fun upsertAll(products: List<ProductEntity>) {
             val map = items.value.associateBy { it.id }.toMutableMap()
             products.forEach { map[it.id] = it }

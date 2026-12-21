@@ -14,14 +14,14 @@ object InitialMenuCatalog {
         // Entradas
         Product(
             id = "starter_01",
-            name = "Acarajé",
-            description = "Bolinho frito de massa de feijão-fradinho recheado com vatapá, camarão seco, caruru e salada.",
-            preparationTimeMinutes = 30,
-            priceInCents = 1400,
+            name = "Casquinha de Caranguejo Cearense",
+            description = "Clássico da tradicional quinta do caranguejo em Fortaleza: carne de caranguejo refogada no leite de coco, cheiro-verde e pimentões, gratinada com farofa crocante.",
+            preparationTimeMinutes = 25,
+            priceInCents = 1800,
             category = ProductCategory.STARTER,
             imageRes = R.drawable.meals1,
-            imageUrl = "https://commons.wikimedia.org/wiki/Special:FilePath/Baianas_do_Acaraj%C3%A9.jpg?width=600",
-            imageAudioDescription = "Acarajé dourado e crocante servido aberto, recheado com vatapá cremoso alaranjado, camarões secos por cima e salada fresca de tomate e cebola."
+            imageUrl = "https://commons.wikimedia.org/wiki/Special:FilePath/Casquinha_de_siri.jpg?width=600",
+            imageAudioDescription = "Casquinha de caranguejo servida em concha natural, recheada com carne de caranguejo cremosa ao leite de coco e coberta por farofa dourada crocante com fatia de limão ao lado."
         ),
         Product(
             id = "starter_02",

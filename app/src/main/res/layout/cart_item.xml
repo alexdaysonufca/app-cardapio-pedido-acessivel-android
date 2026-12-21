@@ -16,7 +16,7 @@
         app:layout_constraintEnd_toStartOf="@id/layout_cart_qty"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        tools:text="Acarajé" />
+        tools:text="Casquinha de Caranguejo Cearense" />
 
     <TextView
         android:id="@+id/tv_cart_item_subtotal"

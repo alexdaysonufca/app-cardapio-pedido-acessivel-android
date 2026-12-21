@@ -39,7 +39,7 @@
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toEndOf="@id/img_product"
             app:layout_constraintTop_toTopOf="@id/img_product"
-            tools:text="Acarajé" />
+            tools:text="Casquinha de Caranguejo Cearense" />
 
         <TextView
             android:id="@+id/tv_product_description"
@@ -52,7 +52,7 @@
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toEndOf="@id/img_product"
             app:layout_constraintTop_toBottomOf="@id/tv_product_name"
-            tools:text="Bolinho frito de massa de feijão-fradinho recheado com vatapá, camarão seco e caruru." />
+            tools:text="Carne de caranguejo refogada no leite de coco, cheiro-verde e pimentões, gratinada com farofa crocante." />
 
         <TextView
             android:id="@+id/tv_prep_time"
@@ -65,7 +65,7 @@
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toEndOf="@id/img_product"
             app:layout_constraintTop_toBottomOf="@id/tv_product_description"
-            tools:text="Preparo: 30 min" />
+            tools:text="Preparo: 25 min" />
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btn_audio_description"
@@ -96,7 +96,7 @@
             app:layout_constraintEnd_toStartOf="@id/layout_quantity_controls"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="@id/layout_quantity_controls"
-            tools:text="R$ 14,00" />
+            tools:text="R$ 18,00" />
 
         <LinearLayout
             android:id="@+id/layout_quantity_controls"

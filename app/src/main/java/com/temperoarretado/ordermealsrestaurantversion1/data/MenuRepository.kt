@@ -36,7 +36,10 @@ class RoomMenuRepository(
     }
 
     override suspend fun ensureSeeded() {
-        if (productDao.count() == 0 || productDao.countWithoutImageUrl() > 0) {
+        if (productDao.count() == 0 ||
+            productDao.countWithoutImageUrl() > 0 ||
+            productDao.countByName("Acarajé") > 0
+        ) {
             productDao.upsertAll(InitialMenuCatalog.products.map { it.toEntity() })
         }
     }

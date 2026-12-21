@@ -22,6 +22,9 @@ interface ProductDao {
     @Query("SELECT COUNT(*) FROM products WHERE imageUrl IS NULL OR imageUrl = ''")
     suspend fun countWithoutImageUrl(): Int
 
+    @Query("SELECT COUNT(*) FROM products WHERE name = :name")
+    suspend fun countByName(name: String): Int
+
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun upsertAll(products: List<ProductEntity>)
 }
