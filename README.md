@@ -117,6 +117,13 @@ As fotografias dos pratos carregadas via URL são provenientes do **Wikimedia Co
 
 ---
 
+## Autor
+
+**Antonio Alex Dayson Tomaz**
+Universidade Federal do Cariri (UFCA) • [GitHub (@alexdaysonufca)](https://github.com/alexdaysonufca)
+
+---
+
 ## Licença e Citação
 
 Este projeto é licenciado sob a **PolyForm Noncommercial License 1.0.0** — veja o arquivo [`LICENSE`](LICENSE) para detalhes.
