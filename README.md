@@ -1,5 +1,14 @@
 # Tempero Arretado — App de Pedidos para Restaurante (Android / Kotlin)
 
+![Android](https://img.shields.io/badge/Android-API%2029%2B-3DDC84?style=for-the-badge&logo=android&logoColor=white)
+![Kotlin](https://img.shields.io/badge/Kotlin-2.0.21-7F52FF?style=for-the-badge&logo=kotlin&logoColor=white)
+![Gradle](https://img.shields.io/badge/Gradle-8.7-02303A?style=for-the-badge&logo=gradle&logoColor=white)
+![Room](https://img.shields.io/badge/Room-SQLite%20Offline--First-4285F4?style=for-the-badge&logo=sqlite&logoColor=white)
+![Retrofit](https://img.shields.io/badge/Retrofit-2.11.0-48B983?style=for-the-badge&logo=square&logoColor=white)
+![Material 3](https://img.shields.io/badge/Material%20Design-3-757575?style=for-the-badge&logo=materialdesign&logoColor=white)
+![WCAG 2.1 AA](https://img.shields.io/badge/Acessibilidade-WCAG%202.1%20AA%20%7C%20eMAG-005A9C?style=for-the-badge&logo=w3c&logoColor=white)
+![Licença](https://img.shields.io/badge/License-PolyForm%20Noncommercial%201.0.0-B71C1C?style=for-the-badge)
+
 Aplicativo Android desenvolvido em **Kotlin** com foco em **culinária típica do Ceará**, arquitetura **MVVM**, funcionamento **offline-first** (Room + Retrofit) e **acessibilidade** alinhada às diretrizes **WCAG 2.1/2.2 nível AA (W3C)** e **W3C Brasil / eMAG**, incluindo **audiodescrição de imagens em `pt-BR`**.
 
 ---
