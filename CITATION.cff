@@ -1,0 +1,30 @@
+cff-version: 1.2.0
+message: "Se você utilizar este software em pesquisas, trabalhos acadêmicos ou projetos educacionais, por favor cite-o utilizando os metadados abaixo."
+type: software
+title: "Tempero Arretado (OrderMealsRestaurantVersion1)"
+version: "2.0"
+date-released: "2026-12-21"
+license: PolyForm-Noncommercial-1.0.0
+license-url: "https://polyformproject.org/licenses/noncommercial/1.0.0"
+authors:
+  - family-names: "Tomaz"
+    given-names: "Antonio Alex Dayson"
+    email: "alex.dayson@aluno.ufca.edu.br"
+    affiliation: "Universidade Federal do Cariri (UFCA)"
+abstract: >-
+  Aplicativo Android em Kotlin para pedidos de restaurante de culinária típica
+  cearense, estruturado em arquitetura MVVM com persistência offline-first
+  (Room + Retrofit/OkHttp), carregamento assíncrono de imagens (Coil) e
+  acessibilidade conforme WCAG 2.1/2.2 nível AA, W3C Brasil / eMAG, suporte a
+  leitores de tela e audiodescrição de imagens em português brasileiro.
+keywords:
+  - Android
+  - Kotlin
+  - MVVM
+  - Room
+  - Retrofit
+  - Acessibilidade
+  - WCAG
+  - eMAG
+  - Audiodescrição
+  - Culinária Cearense

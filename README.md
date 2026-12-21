@@ -105,3 +105,11 @@ As fotografias dos pratos carregadas via URL são provenientes do **Wikimedia Co
 
 * [`PLANO_DE_ACAO.md`](PLANO_DE_ACAO.md) — Plano de estabilização e MVP (v1)
 * [`PLANO_DE_ACAO_V2.md`](PLANO_DE_ACAO_V2.md) — Plano de evolução (v2: Version Catalog, Room, Retrofit, Coil e Acessibilidade WCAG/W3C Brasil)
+
+---
+
+## Licença e Citação
+
+Este projeto é licenciado sob a **PolyForm Noncommercial License 1.0.0** — veja o arquivo [`LICENSE`](LICENSE) para detalhes.
+
+Para citar este software em trabalhos acadêmicos ou pesquisas, utilize os metadados do arquivo [`CITATION.cff`](CITATION.cff) (ou o botão **"Cite this repository"** no GitHub).
