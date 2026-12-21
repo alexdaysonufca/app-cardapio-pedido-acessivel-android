@@ -16,7 +16,7 @@
 | **Etapa 4** | Fluxo de Login da Mesa e Sessão do Cliente | Concluída |
 | **Etapa 5** | Carrinho de Compras e Fluxo de Pedido | Concluída |
 | **Etapa 6** | UI/UX, Padronização, Testes Automatizados e Configuração | Concluída |
-| **Etapa 7** | Revisão Final e Validação Completa | Pendente de autorização |
+| **Etapa 7** | Revisão Final e Validação Completa | Concluída |
 
 ---
 

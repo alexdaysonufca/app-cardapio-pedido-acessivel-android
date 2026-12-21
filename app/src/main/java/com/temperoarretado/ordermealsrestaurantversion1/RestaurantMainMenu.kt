@@ -110,12 +110,11 @@ class RestaurantMainMenu : AppCompatActivity() {
                     binding.cardCartBar.visibility =
                         if (state.hasItemsInCart) View.VISIBLE else View.GONE
                     if (state.hasItemsInCart) {
-                        val countRes = if (state.totalItemCount == 1) {
-                            R.string.cart_items_singular
-                        } else {
-                            R.string.cart_items_plural
-                        }
-                        binding.tvCartCount.text = getString(countRes, state.totalItemCount)
+                        binding.tvCartCount.text = resources.getQuantityString(
+                            R.plurals.cart_items_count,
+                            state.totalItemCount,
+                            state.totalItemCount
+                        )
                         binding.tvCartTotal.text =
                             CurrencyFormatter.formatCents(state.totalInCents)
                     }
